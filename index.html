@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bangalore Shadi Biriyani</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">Bangalore Shadi Biriyani</div>
+
+      <button class="menu-toggle" onclick="toggleNav()">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="tagline">A Taste of Tradition</p>
+        <h1>Every Bite Tells a Story.</h1>
+        <p>Experience the rich flavours of authentic biriyani.</p>
+        <a href="#menu" class="btn">Explore Our Menu</a>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <h2>Our Special Menu</h2>
+      <li><a href="#reviews">Reviews</a></li>
+      <div class="search-box">
+        <input
+          type="text"
+          id="menuSearch"
+          placeholder="Search for your favourite dish..."
+          oninput="searchMenu()"
+        />
+      </div>
+      <div class="filter-buttons">
+        <button onclick="filterMenu('all')">All</button>
+        <button onclick="filterMenu('biriyani')">Biriyani</button>
+        <button onclick="filterMenu('starters')">Starters</button>
+        <button onclick="filterMenu('meals')">Meals & Combos</button>
+        <button onclick="filterMenu('rolls')">Rolls</button>
+        <button onclick="filterMenu('rice')">Rice & Noodles</button>
+        <button onclick="filterMenu('gravy')">Gravy</button>
+      </div>
+
+      <p>Discover delicious flavours made for every biriyani lover.</p>
+
+      <div class="menu-container">
+        <div class="menu-card" data-category="biriyani">
+          <img
+            src="https://i.ytimg.com/vi/fMtG877VA1Y/maxresdefault.jpg"
+            alt="Chicken Biriyani"
+          />
+          <h3>Chicken Biriyani</h3>
+          <p>Fragrant rice cooked with chicken and aromatic spices.</p>
+          <span>₹180</span>
+        </div>
+        <p id="noResults" class="no-results">
+          Sorry! No dishes found. Try another search.
+        </p>
+
+        <div class="menu-card" data-category="biriyani">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf9iNmP_Akm5xTeWEXPysjAmShIXyIRmP_A2_ASoPpbQ&s=10"
+            alt="Egg Biriyani"
+          />
+          <h3>Egg Biriyani</h3>
+          <p>Flavourful biriyani served with boiled eggs.</p>
+          <span>₹140</span>
+        </div>
+
+        <div class="menu-card" data-category="biriyani">
+          <img
+            src="https://www.madhuseverydayindian.com/wp-content/uploads/2022/11/easy-vegetable-biryani.jpg"
+            alt="Vegetable Biriyani"
+          />
+          <h3>Vegetable Biriyani</h3>
+          <p>Aromatic rice with fresh vegetables and spices.</p>
+          <span>₹130</span>
+        </div>
+
+        <div class="menu-card" data-category="starters">
+          <img
+            src="https://i.ytimg.com/vi/bkLqg1fH-AY/maxresdefault.jpg"
+            alt="Chicken Kabab"
+          />
+          <h3>Chicken Kabab</h3>
+          <p>Juicy chicken marinated with traditional spices.</p>
+          <span>₹180</span>
+        </div>
+
+        <div class="menu-card" data-category="starters">
+          <img
+            src="https://www.sharmispassions.com/wp-content/uploads/2012/06/PepperChicken6.jpg"
+            alt="Chicken Pepper Dry"
+          />
+          <h3>Chicken Pepper Dry</h3>
+          <p>Spicy chicken tossed with freshly ground pepper.</p>
+          <span>₹190</span>
+        </div>
+
+        <div class="menu-card" data-category="starters">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSezTbMHZbbNDM-0zplFk_4aLwc5rvJ-tKnSzFSexxfvg&s=10"
+            alt="Chicken Manchurian"
+          />
+          <h3>Chicken Manchurian</h3>
+          <p>Crispy chicken tossed in a flavourful sauce.</p>
+          <span>₹180</span>
+        </div>
+
+        <div class="menu-card" data-category="meals">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPNSik7maSgCWWd0lW2H1al0th-guQvR9xEMPgWjgi6w&s=10"
+            alt="Ghee Rice"
+          />
+          <h3>Ghee Rice with Chicken Gravy</h3>
+          <p>Rich ghee rice served with delicious chicken gravy.</p>
+          <span>₹160</span>
+        </div>
+
+        <div class="menu-card" data-category="meals">
+          <img
+            src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=500"
+            alt="Paratha with Chicken Gravy"
+          />
+          <h3>Paratha with Chicken Gravy</h3>
+          <p>Soft parathas served with spicy chicken gravy.</p>
+          <span>₹170</span>
+        </div>
+
+        <div class="menu-card" data-category="meals">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiO-2nwEN5xKFQnSclAgneWiuY6q1IEDDGf0R5zAoo2A&s=10"
+            alt="Chicken Thali"
+          />
+          <h3>Chicken Thali</h3>
+          <p>A satisfying meal with chicken and traditional sides.</p>
+          <span>₹200</span>
+        </div>
+
+        <div class="menu-card" data-category="rolls">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwQn6yl3O6_nYm5PTYRVHtYM_fwpg4RgSckbx7cFWS-Q&s=10"
+            alt="Chicken Roll"
+          />
+          <h3>Chicken Roll</h3>
+          <p>Spiced chicken wrapped in a soft roll.</p>
+          <span>₹120</span>
+        </div>
+
+        <div class="menu-card" data-category="rolls">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxkXgciLcWziDJimrWqg09oQNC7aL7B8njx_7MhtN0GQ&s=10"
+            alt="Egg Roll"
+          />
+          <h3>Egg Roll</h3>
+          <p>Egg-filled roll with delicious seasoning.</p>
+          <span>₹90</span>
+        </div>
+
+        <div class="menu-card" data-category="rice">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkyQhKB56A6DqLofs4COSSsL0e5XPtdeWLchCr4MOqgw&s=10"
+            alt="Chicken Fried Rice"
+          />
+          <h3>Chicken Fried Rice</h3>
+          <p>Fried rice tossed with chicken and vegetables.</p>
+          <span>₹160</span>
+        </div>
+
+        <div class="menu-card" data-category="rice">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC5JsJ08cho2HpIVeZ4VFuxe8-RybUtjGkRzQNq02WZw&s=10"
+            alt="Egg Fried Rice"
+          />
+          <h3>Egg Fried Rice</h3>
+          <p>Classic fried rice with scrambled egg.</p>
+          <span>₹130</span>
+        </div>
+
+        <div class="menu-card" data-category="rice">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo5nVIEB_MoS9lnx8-J8XCXXg8io4zLehWBQkrXiL4ug&s"
+            alt="Chicken Noodles"
+          />
+          <h3>Chicken Noodles</h3>
+          <p>Stir-fried noodles with chicken and vegetables.</p>
+          <span>₹160</span>
+        </div>
+
+        <div class="menu-card" data-category="gravy">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrJjK979qfgst-jf9rnCRO6E30SnhEf8QFSdpZGhomLQ&s=10"
+            alt="Chicken Masala"
+          />
+          <h3>Chicken Masala</h3>
+          <p>Chicken cooked in a rich and spicy masala gravy.</p>
+          <span>₹190</span>
+        </div>
+
+        <div class="menu-card" data-category="gravy">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoqfvuzlIcopvPRun6Dv2N0b4v6u0aiUgmOeB9Vo2-ag&s=10"
+            alt="Chicken Hyderabadi"
+          />
+          <h3>Chicken Hyderabadi</h3>
+          <p>Traditional chicken curry with aromatic spices.</p>
+          <span>₹200</span>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="faq">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Where are you located? +
+        </button>
+        <p class="faq-answer">
+          Bangalore Shadi Biriyani is located in Vasanth Nagar, Bengaluru,
+          Karnataka. We aim to offer a welcoming dining experience where
+          customers can enjoy delicious food inspired by traditional Indian
+          flavours.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          What food do you serve? +
+        </button>
+        <p class="faq-answer">
+          Our menu features a variety of dishes, including chicken biriyani, egg
+          biriyani, vegetable biriyani, chicken kebabs, rolls, fried rice,
+          noodles and delicious chicken gravies. There are different options to
+          suit different food preferences.
+        </p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Are your opening hours? +
+        </button>
+        <p class="faq-answer">
+          Our website does not currently display confirmed opening hours. We
+          recommend contacting the restaurant directly to know its operating
+          timings and plan your visit accordingly.
+        </p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Can I order food for takeaway? +
+        </button>
+
+        <p class="faq-answer">
+          Customers can contact the restaurant to enquire about takeaway
+          services, ordering procedures and current availability. Please confirm
+          the details directly with the restaurant before placing an order.
+        </p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          How can I contact the restaurant? +
+        </button>
+        <p class="faq-answer">
+          For enquiries regarding the menu, food availability, takeaway services
+          or other information, customers can contact the restaurant directly.
+          Updated contact details can be added to this website once confirmed.
+        </p>
+      </div>
+    </section>
+    <section id="contact" class="contact">
+      <h2>Visit Us</h2>
+      <p>Vasanth Nagar, Bengaluru</p>
+
+      <div class="contact-details">
+        <div class="contact-item">
+          <h3>Our Location</h3>
+          <p>Vasanth Nagar, Bengaluru, Karnataka</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>Opening Hours</h3>
+          <p>Monday - Sunday</p>
+          <p>Timings: Please contact the restaurant</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>Contact Us</h3>
+          <p>Phone: +91 6742069619</p>
+        </div>
+      </div>
+    </section>
+    <button id="topButton" onclick="goToTop()">Back to Top ↑</button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+<section id="about" class="about">
+  <section id="reviews" class="reviews">
+    <h2>What Our Customers Say</h2>
+    <p>We love hearing from our biriyani lovers!</p>
+
+    <div class="review-container">
+      <div class="review-card">
+        <h3>Aditya</h3>
+        <div class="stars">★★★★★</div>
+        <p>The biriyani was delicious and full of flavour!</p>
+      </div>
+
+      <div class="review-card">
+        <h3>Anujit</h3>
+        <div class="stars">★★★★☆</div>
+        <p>Great food and generous portions. Loved it!</p>
+      </div>
+      <div class="review-card">
+        <h3>Bornav</h3>
+        <div class="stars">★★★★★</div>
+        <p>
+          Really enjoyed the food here! The biriyani was flavourful, the rice
+          was perfectly cooked and the portion was quite satisfying. The overall
+          experience was great, and I would definitely love to visit again!
+        </p>
+      </div>
+    </div>
+
+    <h3 class="review-heading">Leave a Review</h3>
+
+    <form id="reviewForm" onsubmit="addReview(event)">
+      <input type="text" id="customerName" placeholder="Your name" required />
+
+      <select id="customerRating" required>
+        <option value="">Select your rating</option>
+        <option value="5">★★★★★ - Excellent</option>
+        <option value="4">★★★★ - Very Good</option>
+        <option value="3">★★★ - Good</option>
+        <option value="2">★★ - Average</option>
+        <option value="1">★ - Poor</option>
+      </select>
+
+      <textarea
+        id="customerReview"
+        placeholder="Write your review..."
+        required
+      ></textarea>
+
+      <button type="submit">Submit Review</button>
+    </form>
+
+    <p id="reviewMessage"></p>
+  </section>
+  <h2>Our Story</h2>
+  <p>
+    At Bangalore Shadi Biriyani, we believe that food brings people together and
+    makes every occasion special. A good meal is not just about taste, but also
+    about the memories and happiness shared with others. Our restaurant is
+    inspired by the traditional food and flavours served at Indian weddings. We
+    aim to bring that same feeling to our customers through delicious biriyani,
+    freshly prepared dishes and a variety of flavours. We focus on using the
+    right spices and ingredients to give our food a rich and satisfying taste.
+    Whether you are visiting with your family, spending time with friends or
+    simply craving a plate of biriyani, we want you to feel welcome and enjoy
+    your experience with us. For us, Bangalore Shadi Biriyani is all about good
+    food, tradition and bringing people together. Every meal is an opportunity
+    to share happiness and create memories.
+  </p>
+</section>
+<section id="menu" class="menu"></section>
+<footer>
+  <p>&copy; 2026 Bangalore Shadi Biriyani</p>
+  <p>Made with love for biriyani lovers.</p>
+</footer>
